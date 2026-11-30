@@ -1,0 +1,9 @@
+{
+  "name": "find-a-job-mvp",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Учебный frontend-only MVP сайта для поиска работы и сотрудников",
+  "scripts": {
+    "dev": "python -m http.server 5500"
+  }
+}

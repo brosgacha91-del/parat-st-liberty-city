@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Find a job — простой сайт для поиска работы и сотрудников.">
+  <title>Find a job — работа рядом</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-content">
+      <a class="logo" href="#home" aria-label="Find a job — главная">find<span>a</span>job</a>
+      <nav class="main-nav" aria-label="Главная навигация">
+        <button class="nav-link is-active" type="button" data-view="jobs">Вакансии</button>
+        <button class="nav-link" type="button" data-view="workers">Кандидаты</button>
+        <button class="nav-link" type="button" data-view="profile">Моё резюме</button>
+        <button class="nav-link" type="button" data-view="post-job">Разместить вакансию</button>
+        <button class="nav-link" type="button" data-view="applications">Мои отклики <span id="application-count" class="nav-count">0</span></button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-content">
+        <div>
+          <p class="eyebrow">Работа и люди находят друг друга</p>
+          <h1>Найди работу.<br><span>Найди свою команду.</span></h1>
+          <p class="hero-text">Удобный старт для тех, кто ищет первую работу, и для работодателей, которым нужны хорошие сотрудники.</p>
+          <button class="button button-light" type="button" data-view="jobs">Смотреть вакансии</button>
+        </div>
+        <div class="hero-note">
+          <span class="hero-note-icon" aria-hidden="true">✦</span>
+          <p>Начни с малого:<br><strong>один хороший шаг</strong><br>может изменить карьеру.</p>
+        </div>
+      </div>
+    </section>
+
+    <div id="notice" class="notice container" role="status" aria-live="polite"></div>
+
+    <section class="container feature-strip" aria-label="Возможности сайта">
+      <div><span>01</span><p>Поиск вакансий</p></div>
+      <div><span>02</span><p>Карточки вакансий</p></div>
+      <div><span>03</span><p>Резюме кандидата</p></div>
+      <div><span>04</span><p>Отклики на работу</p></div>
+      <div><span>05</span><p>Публикация вакансий</p></div>
+      <div><span>06</span><p>Каталог кандидатов</p></div>
+    </section>
+
+    <section id="view-jobs" class="container page-section">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Твоя следующая возможность</p>
+          <h2>Свежие вакансии</h2>
+        </div>
+        <span id="jobs-count" class="muted"></span>
+      </div>
+
+      <div class="filter-panel">
+        <label class="field search-field">
+          <span>Должность или компания</span>
+          <input id="job-search" type="search" placeholder="Например, дизайнер">
+        </label>
+        <label class="field">
+          <span>Город</span>
+          <select id="city-filter">
+            <option value="">Все города</option>
+            <option>Алматы</option>
+            <option>Астана</option>
+            <option>Шымкент</option>
+            <option>Удалённо</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Направление</span>
+          <select id="category-filter">
+            <option value="">Все направления</option>
+            <option>IT</option>
+            <option>Дизайн</option>
+            <option>Маркетинг</option>
+            <option>Продажи</option>
+            <option>Сервис</option>
+          </select>
+        </label>
+      </div>
+      <div id="jobs-list" class="card-list"></div>
+      <p id="jobs-empty" class="empty-state" hidden>Подходящих вакансий не найдено. Попробуй изменить фильтры.</p>
+    </section>
+
+    <section id="view-workers" class="container page-section" hidden>
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Знакомьтесь, будущие коллеги</p>
+          <h2>Кандидаты</h2>
+        </div>
+      </div>
+      <label class="field worker-search">
+        <span>Поиск по профессии или городу</span>
+        <input id="worker-search" type="search" placeholder="Например, Алматы или frontend">
+      </label>
+      <div id="workers-list" class="card-list"></div>
+      <p id="workers-empty" class="empty-state" hidden>Кандидатов по вашему запросу не найдено.</p>
+    </section>
+
+    <section id="view-profile" class="container page-section" hidden>
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Расскажи о своих навыках</p>
+          <h2>Моё резюме</h2>
+          <p class="section-intro">Заполненное резюме появится в каталоге кандидатов. Данные сохраняются только в этом браузере.</p>
+        </div>
+      </div>
+      <form id="profile-form" class="form-panel">
+        <div class="form-row">
+          <label class="field"><span>Имя и фамилия *</span><input name="name" required maxlength="60" placeholder="Например, Алия Садыкова"></label>
+          <label class="field"><span>Желаемая должность *</span><input name="profession" required maxlength="60" placeholder="Например, начинающий дизайнер"></label>
+        </div>
+        <div class="form-row">
+          <label class="field"><span>Город *</span><input name="city" required maxlength="40" placeholder="Алматы"></label>
+          <label class="field"><span>Email для связи *</span><input name="email" type="email" required maxlength="100" placeholder="name@example.com"></label>
+        </div>
+        <div class="form-row">
+          <label class="field"><span>Опыт работы</span><input name="experience" maxlength="60" placeholder="Например, без опыта"></label>
+          <label class="field"><span>Навыки *</span><input name="skills" required maxlength="120" placeholder="Figma, коммуникация, Excel"></label>
+        </div>
+        <label class="field"><span>Коротко о себе *</span><textarea name="about" required maxlength="400" rows="4" placeholder="Расскажи, какую работу ищешь и чем будешь полезен команде."></textarea></label>
+        <button class="button" type="submit">Сохранить резюме</button>
+      </form>
+      <div id="profile-summary" class="profile-summary" hidden></div>
+    </section>
+
+    <section id="view-post-job" class="container page-section" hidden>
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Ищете сотрудника?</p>
+          <h2>Разместить вакансию</h2>
+          <p class="section-intro">Добавьте предложение — оно сразу появится в общем списке вакансий на этом устройстве.</p>
+        </div>
+      </div>
+      <form id="job-form" class="form-panel">
+        <div class="form-row">
+          <label class="field"><span>Название должности *</span><input name="title" required maxlength="70" placeholder="Например, помощник дизайнера"></label>
+          <label class="field"><span>Компания *</span><input name="company" required maxlength="70" placeholder="Название компании"></label>
+        </div>
+        <div class="form-row">
+          <label class="field"><span>Город *</span><input name="city" required maxlength="40" placeholder="Алматы или Удалённо"></label>
+          <label class="field"><span>Направление *</span>
+            <select name="category" required>
+              <option value="">Выберите направление</option>
+              <option>IT</option><option>Дизайн</option><option>Маркетинг</option><option>Продажи</option><option>Сервис</option>
+            </select>
+          </label>
+        </div>
+        <div class="form-row">
+          <label class="field"><span>Зарплата в месяц, ₸ *</span><input name="salary" type="number" min="1000" max="100000000" step="1000" required placeholder="250000"></label>
+          <label class="field"><span>Email для отклика *</span><input name="email" type="email" required maxlength="100" placeholder="jobs@example.com"></label>
+        </div>
+        <label class="field"><span>Что нужно делать и что вы предлагаете? *</span><textarea name="description" required maxlength="500" rows="4" placeholder="Расскажите о задачах, требованиях и условиях."></textarea></label>
+        <button class="button" type="submit">Опубликовать вакансию</button>
+      </form>
+    </section>
+
+    <section id="view-applications" class="container page-section" hidden>
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Твои карьерные шаги</p>
+          <h2>Мои отклики</h2>
+          <p class="section-intro">Здесь собраны вакансии, на которые ты уже откликнулся.</p>
+        </div>
+      </div>
+      <div id="applications-list" class="card-list"></div>
+      <p id="applications-empty" class="empty-state">Пока нет откликов. Открой вакансию и нажми «Откликнуться».</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <a class="logo footer-logo" href="#home">find<span>a</span>job</a>
+      <p>Учебный MVP. Данные хранятся только в браузере и не отправляются на сервер.</p>
+    </div>
+  </footer>
+
+  <div id="job-modal" class="modal" hidden>
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button id="modal-close" class="modal-close" type="button" aria-label="Закрыть окно">×</button>
+      <p id="modal-company" class="eyebrow"></p>
+      <h2 id="modal-title"></h2>
+      <p id="modal-meta" class="modal-meta"></p>
+      <p id="modal-description" class="modal-description"></p>
+      <div class="modal-actions">
+        <a id="modal-email" class="text-link" href="#">Связаться с работодателем</a>
+        <button id="apply-button" class="button" type="button">Откликнуться</button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
