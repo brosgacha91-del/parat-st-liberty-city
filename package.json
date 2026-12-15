@@ -2,8 +2,8 @@
   "name": "find-a-job-mvp",
   "version": "1.0.0",
   "private": true,
-  "description": "Учебный frontend-only MVP сайта для поиска работы и сотрудников",
+  "description": "Учебный MVP сайта поиска работы с Python и SQLite",
   "scripts": {
-    "dev": "python -m http.server 5500"
+    "dev": "python backend/server.py"
   }
 }
